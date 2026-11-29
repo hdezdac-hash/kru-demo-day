@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kru · Demo Day</title>
+<link rel="icon" href="assets/kru_symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>
+html, body { margin: 0; height: 100%; background: #EDEAF6; overflow: hidden; }
+* { margin: 0; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; isolation: isolate; }
+#stage > section[hidden] { display: none; }
+h1 { font-size: 96px; font-weight: 600; } h2 { font-size: 64px; font-weight: 600; }
+x-icon, x-shape { display: block; }
+x-icon { display: flex; align-items: center; justify-content: center; }
+x-icon svg { width: 78%; height: 78%; }
+x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%, 50% 100%, 0 55%, 25% 55%); }
+.bg, .cover-mark { z-index: -1; }
+#bar { position: fixed; left: 0; bottom: 0; height: 4px; background: #3A0190; transition: width .3s ease; }
+#hint { position: fixed; right: 18px; bottom: 14px; font: 500 13px Inter, Arial, sans-serif; color: #6B7280; opacity: .8; }
+</style>
+</head>
+<body>
+<div id="stage">
+<section hidden id="cover" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<img class="cover-mark" src="assets/kru_symbol.png" alt="">
+<div class="cover-wrap">
+<img class="cover-logo" src="assets/kru_logo.png" alt="Kru">
+<div>
+<h1 class="cover-title">Venezuela’s HR &amp; payroll infrastructure</h1>
+<div class="cover-meta"><div class="cover-dot"></div><p class="body">Diego Hernández, CEO · Casa 212 Demo Day</p></div>
+</div>
+</div>
+
+</section>
+
+<section hidden id="problem" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<div class="prob">
+<div class="prob-left">
+<p class="eyebrow">The problem</p>
+<p class="hero prob-stat n">70%</p>
+<p class="lead">of Venezuelan companies still run payroll on Excel</p>
+<div class="legend">
+<div class="legend-row"><div class="sw" style="background:#1D6F42"></div><p class="small">Excel · 70%</p></div>
+<div class="legend-row"><div class="sw" style="background:#D9D5EA"></div><p class="small">Legacy accounting software or ERPs · 30%</p></div>
+</div>
+</div>
+<div class="xl">
+<div class="xl-half xl-l">
+<div class="xl-bar"><p>nomina_nov_FINAL_v7.xlsx</p></div>
+<div class="xl-grid"><p class="h">Nombre</p><p class="h">Salario</p><p>María G.</p><p>1.102.380</p><p>Luis P.</p><p>984.200</p><p>Ana R.</p><p class="err" style="--d:0.70s">#REF!</p><p>José M.</p><p>1.250.000</p><p>Carla V.</p><p class="err" style="--d:0.84s">#REF!</p><p>Pedro L.</p><p>875.400</p><p>Sofía T.</p><p>1.010.000</p></div>
+</div>
+<div class="xl-half xl-r">
+<div class="xl-bar"><div class="xl-btns"><div class="xl-btn"></div><div class="xl-btn"></div><div class="xl-btn"></div></div></div>
+<div class="xl-grid"><p class="h">Bono</p><p class="h">Neto</p><p>91.877</p><p class="err" style="--d:0.98s">#REF!</p><p>91.877</p><p>1.076.077</p><p class="err" style="--d:1.12s">#VALUE!</p><p class="err" style="--d:1.26s">#REF!</p><p>91.877</p><p>1.341.877</p><p>91.877</p><p class="err" style="--d:1.40s">#REF!</p><p class="err" style="--d:1.54s">#N/A</p><p>967.277</p><p>91.877</p><p class="err" style="--d:1.68s">#REF!</p></div>
+</div>
+<svg class="crack" width="100" height="680" viewBox="0 0 100 680" xmlns="http://www.w3.org/2000/svg"><defs><filter id="cg"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M52 0 L38 70 L60 130 L42 200 L66 270 L40 340 L58 410 L36 480 L62 550 L46 620 L54 680" fill="none" stroke="#F87171" stroke-width="10" filter="url(#cg)" opacity="0.8"/><path d="M52 0 L38 70 L60 130 L42 200 L66 270 L40 340 L58 410 L36 480 L62 550 L46 620 L54 680" fill="none" stroke="#FFF1F2" stroke-width="3"/></svg>
+<p class="xl-toast">Error de fórmula · 8 celdas con #REF!</p>
+</div>
+</div>
+
+</section>
+
+<section hidden id="solution" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<div class="head"><p class="eyebrow">The solution</p><h2 class="title">The AI-powered payroll platform</h2></div>
+<div class="app">
+<div class="side">
+<img src="assets/kru_symbol.png" alt="Kru">
+<div class="side-ic"><x-icon name="Chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon></div>
+<div class="side-ic"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon></div>
+<div class="side-ic"><x-icon name="Trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></x-icon></div>
+<div class="side-ic"><x-icon name="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon></div>
+<div class="side-ic"><x-icon name="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 2.4"/></svg></x-icon></div>
+<div class="hl hl-1"></div>
+<div class="hl hl-2"></div>
+<div class="hl hl-3"></div>
+</div>
+<div class="dash">
+<div class="scr">
+<p class="scr-label">Resumen · noviembre</p>
+<p class="scr-big">Hola, Diego</p>
+<p class="body">Todo listo para cerrar el mes.</p>
+<div class="tiles">
+<div class="tile"><p class="small">Próxima nómina</p><p class="v">30 nov</p></div>
+<div class="tile"><p class="small">Colaboradores</p><p class="v">50</p></div>
+<div class="tile"><p class="small">Prestaciones</p><p class="v">Al día</p></div>
+</div>
+<p class="chip chip-g">Impuestos y retenciones al día</p>
+</div>
+<div class="scr scr-in" style="--d:3.35s">
+<p class="scr-label">Nómina · 2da quincena de noviembre</p>
+<p class="scr-big">Bs. 6.890.775</p>
+<div class="chips"><p class="chip chip-v">≈ USD 7.500</p><p class="chip chip-o">Tasa BCV · Bs. 918,77</p></div>
+<div class="rows"><div class="row"><p>Salarios y bonos</p><p class="v">Bs. 6.155.759</p></div><div class="row"><p>Cestaticket</p><p class="v">Bs. 918.770</p></div><div class="row"><p>Retenciones IVSS, FAOV y RPE</p><p class="v">− Bs. 183.754</p></div></div>
+<p class="chip chip-g">Calculada · lista para aprobar</p>
+</div>
+<div class="scr scr-in" style="--d:6.75s">
+<p class="scr-label">Prestaciones sociales · 4to trimestre</p>
+<p class="scr-big">Bs. 1.284.560</p>
+<div class="chips"><p class="chip chip-v">≈ USD 1.398</p><p class="chip chip-o">Tasa BCV · Bs. 918,77</p></div>
+<div class="rows"><div class="row"><p>Garantía · 15 días por colaborador</p><p class="v">Bs. 1.102.380</p></div><div class="row"><p>Intereses · tasa del BCV</p><p class="v">Bs. 182.180</p></div><div class="row"><p>Colaboradores</p><p class="v">50</p></div></div>
+<p class="chip chip-g">Calculadas al día · 50 colaboradores</p>
+</div>
+<div class="scr scr-in" style="--d:10.15s">
+<p class="scr-label">Colaboradores · vacaciones de diciembre</p>
+<p class="scr-big">3 colaboradores</p>
+<div class="rows"><div class="person"><p class="ini">MG</p><div class="person-txt"><p class="nm">María González</p><p class="small">Del 15 al 19 de diciembre</p></div><p class="chip chip-g">Aprobado</p></div><div class="person"><p class="ini">LP</p><div class="person-txt"><p class="nm">Luis Pérez</p><p class="small">Del 22 al 31 de diciembre</p></div><p class="chip chip-g">Aprobado</p></div><div class="person"><p class="ini">AR</p><div class="person-txt"><p class="nm">Ana Rodríguez</p><p class="small">Del 22 de dic al 2 de ene</p></div><p class="chip chip-a">Pendiente</p></div></div>
+<p class="chip chip-g">Bono vacacional sumado a la nómina del 15</p>
+</div>
+</div>
+<div class="chat">
+<div class="chat-head"><img src="assets/kru_symbol.png" alt=""><p>Asistente de Kru</p></div>
+<div class="inbar"><p>Pregúntale a Kru…</p></div>
+<div class="send"><x-icon name="PaperPlane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></x-icon></div>
+<p class="typed" style="--d:0.50s">Calcula la nómina de la segunda quincena de noviembre</p>
+<div class="cov cov-1" style="--d:0.50s;--w:0.60s"></div>
+<div class="cov cov-2" style="--d:0.50s;--w:1.05s"></div>
+<p class="typed" style="--d:3.90s">¿Cuánto debo de prestaciones sociales este trimestre?</p>
+<div class="cov cov-1" style="--d:3.90s;--w:4.00s"></div>
+<div class="cov cov-2" style="--d:3.90s;--w:4.45s"></div>
+<p class="typed" style="--d:7.30s">¿Quién sale de vacaciones en diciembre?</p>
+<div class="cov cov-1" style="--d:7.30s;--w:7.40s"></div>
+<div class="cov cov-2" style="--d:7.30s;--w:7.85s"></div>
+<div class="layer scr-in" style="--d:1.65s">
+<p class="q">Calcula la nómina de la segunda quincena de noviembre</p>
+<p class="ans a-up" style="--d:2.85s">Listo. 50 colaboradores, Bs. 6.890.775 netos con las retenciones de ley. ¿La apruebo?</p>
+<p class="act a-up" style="--d:3.20s">Aprobar nómina →</p>
+</div>
+<p class="dots" style="--d:1.85s">• • •</p>
+<div class="layer scr-in" style="--d:5.05s">
+<p class="q">¿Cuánto debo de prestaciones sociales este trimestre?</p>
+<p class="ans a-up" style="--d:6.25s">Bs. 1.284.560 para 50 colaboradores: 15 días de garantía cada uno más intereses BCV.</p>
+<p class="act a-up" style="--d:6.60s">Ver el detalle →</p>
+</div>
+<p class="dots" style="--d:5.25s">• • •</p>
+<div class="layer scr-in" style="--d:8.45s">
+<p class="q">¿Quién sale de vacaciones en diciembre?</p>
+<p class="ans a-up" style="--d:9.65s">3 colaboradores. Ya calculé su bono vacacional y lo sumé a la nómina del 15.</p>
+<p class="act a-up" style="--d:10.00s">Ver calendario →</p>
+</div>
+<p class="dots" style="--d:8.65s">• • •</p>
+</div>
+</div>
+<div class="feat">
+<div class="feat-i"><x-icon name="Chart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></x-icon><p>Payroll</p></div>
+<div class="feat-i"><x-icon name="Chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></x-icon><p>AI assistant</p></div>
+<div class="feat-i"><x-icon name="Users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></x-icon><p>Employees</p></div>
+<div class="feat-i"><x-icon name="Trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></x-icon><p>Taxes and deductions</p></div>
+<div class="feat-i"><x-icon name="Globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></x-icon><p>Bs. and USD</p></div>
+</div>
+
+</section>
+
+<section hidden id="employees" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<div class="emp">
+<div class="emp-left">
+<p class="eyebrow">For employees</p>
+<h2 class="emp-title a-up" style="--d:0.1s">Kru is for <span style="color:#7C3AED">employees</span> too</h2>
+<div class="avs"><img class="a-pop" style="--d:0.35s" src="assets/av0.png" alt=""><img class="a-pop" style="--d:0.42s" src="assets/av1.png" alt=""><img class="a-pop" style="--d:0.49s" src="assets/av2.png" alt=""><img class="a-pop" style="--d:0.56s" src="assets/av3.png" alt=""><img class="a-pop" style="--d:0.63s" src="assets/av4.png" alt=""><img class="a-pop" style="--d:0.70s" src="assets/av5.png" alt=""><img class="a-pop" style="--d:0.77s" src="assets/av6.png" alt=""></div>
+</div>
+<div class="reqs">
+<div class="req a-up" style="--d:0.90s"><img src="assets/card0.png" alt=""><div class="req-txt"><p class="t">Carlos pidió un préstamo</p><p class="small">$300 en 2 cuotas quincenales</p></div><p class="amt">$300</p><p class="chip chip-a">En revisión</p></div>
+<div class="req a-up" style="--d:1.10s"><img src="assets/card1.png" alt=""><div class="req-txt"><p class="t">María solicitó vacaciones</p><p class="small">Del 15 al 19 de diciembre</p></div><p class="chip chip-g">Aprobado</p></div>
+<div class="req a-up" style="--d:1.30s"><img src="assets/card2.png" alt=""><div class="req-txt"><p class="t">José solicitó una constancia de trabajo</p><p class="small">Lista para descargar en PDF</p></div><p class="chip chip-g">Lista</p></div>
+</div>
+</div>
+
+</section>
+
+<section hidden id="loans" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<div class="loan">
+<div class="loan-left">
+<div class="head"><p class="eyebrow">Stable salaries. Almost no credit</p><h2 class="loan-title">Payroll Loans</h2></div>
+<div class="steps"><div class="step"><p class="step-n" style="--d:0.4s">1</p><p class="step-t" style="--d:0.4s">Open the Kru app</p></div><div class="step"><p class="step-n" style="--d:2.4s">2</p><p class="step-t" style="--d:2.4s">Request it in the app</p></div><div class="step"><p class="step-n" style="--d:4.0s">3</p><p class="step-t" style="--d:4.0s">Choose the installments</p></div><div class="step"><p class="step-n" style="--d:5.8s">4</p><p class="step-t" style="--d:5.8s">Paid by Pago Móvil</p></div></div>
+<div class="gdp">
+<div class="gdp-c"><p class="v cyan">2%</p><p class="small">Credit to GDP in Venezuela</p></div>
+<div class="gdp-c"><p class="v violet">~50%</p><p class="small">Credit to GDP in the rest of Latin America</p></div>
+</div>
+</div>
+<div class="phone">
+<div class="ps ps-dark">
+<p class="as-back">‹ Buscar</p>
+<div class="as-head"><div class="as-icon"><img src="assets/kru_symbol_white.png" alt=""></div><div class="as-meta"><p class="as-name">Kru</p><p class="small">Finanzas</p></div></div>
+<div class="as-stats"><div class="as-stat"><p class="v">4+</p><p class="small">Edad</p></div><div class="as-stat"><p class="v">ES</p><p class="small">Idioma</p></div><div class="as-stat"><p class="v">Gratis</p><p class="small">Precio</p></div></div>
+<p class="small">Nómina, préstamos y beneficios para colaboradores.</p>
+<div class="as-shots"><div class="as-shot"><p class="small">Disponible</p><p class="v">$500</p></div><div class="as-shot"><p class="small">Tu nómina</p><p class="v">Al día</p></div></div>
+</div>
+<p class="as-btn as-open">ABRIR</p>
+<div class="ps splash ps-in" style="--d:1.4s"><img src="assets/kru_symbol_white.png" alt="Kru"></div>
+<div class="ps ps-dark ps-in" style="--d:2.4s">
+<div class="hello"><p>Hola, Carlos</p><p class="av-c">C</p></div>
+<div class="offer"><p class="k">PRÉSTAMO DE NÓMINA</p><p class="v">$500</p><p class="s">Pre-aprobado por tu nómina</p></div>
+<p class="amt-k">¿Cuánto necesitas?</p>
+<p class="amt-v">$300</p>
+<div class="slider"><div class="trk"></div><div class="fil"></div><div class="knob"></div></div>
+<div class="rng"><p class="small">$50</p><p class="small">$500</p></div>
+</div>
+<p class="pbtn ps-in" style="--d:2.4s">Solicitar préstamo</p>
+<p class="pbtn pbtn-press" style="--d:3.6s">Solicitar préstamo</p>
+<div class="ps ps-dark ps-in" style="--d:4.0s">
+<p class="ph-h">‹  Elige tus cuotas</p>
+<p class="ph-amt">$300</p>
+<p class="small">Monto por cuota</p>
+<div class="opt"><div class="opt-l"><p class="nm">1 cuota</p><p class="small">15 de dic</p></div><p class="v">$306</p></div>
+<div class="opt"><div class="opt-l"><p class="nm">2 cuotas</p><p class="small">15 y 31 de dic</p></div><p class="v">$153</p></div>
+<div class="opt"><div class="opt-l"><p class="nm">4 cuotas</p><p class="small">Hasta enero</p></div><p class="v">$78</p></div>
+</div>
+<p class="pbtn ps-in" style="--d:4.0s">Confirmar</p>
+<div class="opt opt-sel a-pop" style="--d:4.7s"><div class="opt-l"><p class="nm">2 cuotas</p><p class="small">15 y 31 de dic</p></div><p class="v">$153</p></div>
+<p class="pbtn pbtn-press" style="--d:5.4s">Confirmar</p>
+<div class="ps ps-dark ps-in" style="--d:5.8s">
+<div class="ok a-pop" style="--d:6.1s"><x-icon name="Check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></x-icon></div>
+<p class="amt-v">$300</p>
+<p class="small" style="text-align:center">Enviado a tu cuenta ···· 4821</p>
+<div class="cuotas"><div class="cuota"><p>15 de diciembre</p><p>$153</p></div><div class="cuota" style="border-top:1px solid #E5E7EB"><p>31 de diciembre</p><p>$153</p></div></div>
+</div>
+<p class="pbtn pbtn-o ps-in" style="--d:5.8s">Ver mi préstamo</p>
+<div class="notif"><div class="notif-ic"><img src="assets/kru_symbol_white.png" alt=""></div><div class="notif-txt"><p class="t">Pago Móvil recibido</p><p class="small">Bs. 275.631,00 · 4821</p></div><p class="small">ahora</p></div>
+<div class="island"></div>
+<p class="sb-l">9:41</p>
+<p class="sb-r">100%</p>
+</div>
+</div>
+
+</section>
+
+<section hidden id="market" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<p class="eyebrow">The market in Venezuela</p>
+<div class="mk">
+<div class="mk-col">
+<p class="hero mk-num a-up" style="--d:0.1s">125K+</p>
+<p class="lead">private companies</p>
+<div class="mk-grid"><div class="cell-co a-pop" style="--d:0.50s"></div><div class="cell-co a-pop" style="--d:0.53s"></div><div class="cell-co a-pop" style="--d:0.56s"></div><div class="cell-co a-pop" style="--d:0.59s"></div><div class="cell-co a-pop" style="--d:0.62s"></div><div class="cell-co a-pop" style="--d:0.65s"></div><div class="cell-co a-pop" style="--d:0.68s"></div><div class="cell-co a-pop" style="--d:0.71s"></div><div class="cell-co a-pop" style="--d:0.74s"></div><div class="cell-co a-pop" style="--d:0.77s"></div><div class="cell-co a-pop" style="--d:0.80s"></div><div class="cell-co a-pop" style="--d:0.83s"></div><div class="cell-co a-pop" style="--d:0.86s"></div><div class="cell-co a-pop" style="--d:0.89s"></div><div class="cell-co a-pop" style="--d:0.92s"></div><div class="cell-co a-pop" style="--d:0.95s"></div><div class="cell-co a-pop" style="--d:0.98s"></div><div class="cell-co a-pop" style="--d:1.01s"></div><div class="cell-co a-pop" style="--d:1.04s"></div><div class="cell-co a-pop" style="--d:1.07s"></div><div class="cell-co a-pop" style="--d:1.10s"></div><div class="cell-co a-pop" style="--d:1.13s"></div><div class="cell-co a-pop" style="--d:1.16s"></div><div class="cell-co a-pop" style="--d:1.19s"></div><div class="cell-co a-pop" style="--d:1.22s"></div><div class="cell-co a-pop" style="--d:1.25s"></div><div class="cell-co a-pop" style="--d:1.28s"></div><div class="cell-co a-pop" style="--d:1.31s"></div><div class="cell-co a-pop" style="--d:1.34s"></div><div class="cell-co a-pop" style="--d:1.37s"></div></div>
+<p class="tag tag-v">Payroll and HR software</p>
+</div>
+<div class="mk-col">
+<p class="hero mk-num a-up" style="--d:0.8s">5M+</p>
+<p class="lead">private workers</p>
+<div class="mk-grid"><div class="cell-pp a-pop" style="--d:1.20s"></div><div class="cell-pp a-pop" style="--d:1.23s"></div><div class="cell-pp a-pop" style="--d:1.26s"></div><div class="cell-pp a-pop" style="--d:1.29s"></div><div class="cell-pp a-pop" style="--d:1.32s"></div><div class="cell-pp a-pop" style="--d:1.35s"></div><div class="cell-pp a-pop" style="--d:1.38s"></div><div class="cell-pp a-pop" style="--d:1.41s"></div><div class="cell-pp a-pop" style="--d:1.44s"></div><div class="cell-pp a-pop" style="--d:1.47s"></div><div class="cell-pp a-pop" style="--d:1.50s"></div><div class="cell-pp a-pop" style="--d:1.53s"></div><div class="cell-pp a-pop" style="--d:1.56s"></div><div class="cell-pp a-pop" style="--d:1.59s"></div><div class="cell-pp a-pop" style="--d:1.62s"></div><div class="cell-pp a-pop" style="--d:1.65s"></div><div class="cell-pp a-pop" style="--d:1.68s"></div><div class="cell-pp a-pop" style="--d:1.71s"></div><div class="cell-pp a-pop" style="--d:1.74s"></div><div class="cell-pp a-pop" style="--d:1.77s"></div><div class="cell-pp a-pop" style="--d:1.80s"></div><div class="cell-pp a-pop" style="--d:1.83s"></div><div class="cell-pp a-pop" style="--d:1.86s"></div><div class="cell-pp a-pop" style="--d:1.89s"></div><div class="cell-pp a-pop" style="--d:1.92s"></div><div class="cell-pp a-pop" style="--d:1.95s"></div><div class="cell-pp a-pop" style="--d:1.98s"></div><div class="cell-pp a-pop" style="--d:2.01s"></div><div class="cell-pp a-pop" style="--d:2.04s"></div><div class="cell-pp a-pop" style="--d:2.07s"></div></div>
+<p class="tag tag-c">Employee lending</p>
+</div>
+</div>
+
+</section>
+
+<section hidden id="opportunity" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<p class="eyebrow">Market opportunity</p>
+<div class="op">
+<div class="op-left" style="gap:56px">
+<div class="a-up" style="--d:0.1s"><p class="op-k">SAM</p><p class="hero op-v">$1.5B</p><p class="body">SaaS and lending in Venezuela</p></div>
+<div class="a-up" style="--d:0.6s"><p class="op-k">SOM · Year 3</p><p class="hero op-v2 violet">$100M</p>
+<div class="split"><div class="split-a"></div><div class="split-b"></div></div>
+<div class="legend">
+<div class="legend-row"><div class="sw" style="background:#8B5CF6"></div><p class="small"><b style="color:#111827">$48M</b> · Software for 12,000 companies</p></div>
+<div class="legend-row"><div class="sw" style="background:#06B6D4"></div><p class="small"><b style="color:#111827">$52M</b> · Lending to their employees</p></div>
+</div></div>
+</div>
+<img class="map a-in" style="--d:0.3s" src="assets/map.png" alt="Map of Venezuela">
+</div>
+
+</section>
+
+<section hidden id="traction" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<p class="eyebrow">Traction</p>
+<div class="tr">
+<div class="tr-left"><p class="hero tr-num">800+</p><p class="lead">employees managed</p><p class="body" style="margin-top:16px">From 30 in October</p></div>
+<div class="chart">
+<svg width="1000" height="460" viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" aria-label="Employees managed: 30 in October, 400 in November, 800+ in December"><defs><linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient><filter id="gl" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M30 440H970M30 330H970M30 220H970M30 110H970" stroke="#D9D5EA" stroke-width="1.5" stroke-dasharray="6 10"/><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50 L970 440 L30 440 Z" fill="url(#ar)" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.55;1" dur="3s" begin="0s"/></path><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50" fill="none" stroke="url(#ln)" stroke-width="16" stroke-linecap="round" opacity="0.35" filter="url(#gl)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.1;1" dur="3s" begin="0s"/></path><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50" fill="none" stroke="url(#ln)" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.1;1" dur="3s" begin="0s"/></path><circle cx="30" cy="406" r="10" fill="#7C3AED" opacity="1"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0s"/></circle><circle cx="500" cy="235" r="10" fill="#7C3AED" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="1.5s" begin="0s"/></circle><circle cx="970" cy="50" r="26" fill="#22D3EE" opacity="0.25"><animate attributeName="opacity" values="0;0;0.25" keyTimes="0;0.95;1" dur="3.2s" begin="0s"/></circle><circle cx="970" cy="50" r="12" fill="#3A0190" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.95;1" dur="3.2s" begin="0s"/></circle></svg>
+<p class="pt a-pop" style="left:0px;top:322px;--d:0.4s">30</p>
+<p class="pt a-pop" style="left:440px;top:150px;--d:1.5s">400</p>
+<p class="pt pt-now a-pop" style="left:770px;top:22px;--d:3s">800+</p>
+<p class="mlab" style="left:-30px">Oct</p>
+<p class="mlab" style="left:440px">Nov</p>
+<p class="mlab" style="left:910px">Dec</p>
+</div>
+</div>
+<div class="tr-bottom">
+<div class="kpi"><p class="v">40</p><p class="lead">paying SMBs</p></div>
+<div class="kpi"><p class="v">2</p><div style="display:flex;flex-direction:column;gap:10px"><p class="body">enterprise deals</p><div class="logos-t"><p class="logo-pill">Yummy</p><p class="logo-pill">Wellbore Integrity Solutions</p></div></div></div>
+</div>
+
+</section>
+
+<section hidden id="team" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<div class="head"><p class="eyebrow">Team</p><h2 class="title">Proven experience in HR tech</h2></div>
+<div class="team">
+<div class="mate">
+<img class="mate-photo" src="assets/diego.png" alt="Diego Hernández">
+<div class="mate-name"><p>Diego Hernández</p><p class="role">CEO</p></div>
+<p class="small">3 years at MOX building people analytics for corporates.</p>
+<div class="mate-logos"><div class="lg"><img src="assets/mox_dark.png" alt="MOX" style="width:128px"></div><div class="lg"><img src="assets/makers.png" alt="" style="width:40px;height:40px"><p>Makers Fellowship</p></div></div>
+</div>
+<div class="mate">
+<img class="mate-photo" src="assets/gabo.png" alt="Gabriel Serrano">
+<div class="mate-name"><p>Gabriel Serrano</p><p class="role">CPO</p></div>
+<p class="small">3 years at MOX building people analytics for corporates.</p>
+<div class="mate-logos"><div class="lg"><img src="assets/mox_dark.png" alt="MOX" style="width:128px"></div><div class="lg"><img src="assets/self.png" alt="Self AI" style="width:76px;height:52px"></div></div>
+</div>
+<div class="mate">
+<img class="mate-photo" src="assets/andres.png" alt="Andrés Álvarez">
+<div class="mate-name"><p>Andrés Álvarez</p><p class="role">CTO</p></div>
+<p class="small">Software engineer at Plerk, an employee benefits startup (YC S20).</p>
+<div class="mate-logos"><div class="lg"><img src="assets/plerk_t.png" alt="Plerk" style="width:88px;height:40px"></div></div>
+</div>
+</div>
+
+</section>
+
+<section hidden id="round" class="statement" data-transition="fade">
+<p class="eyebrow" style="color:#7C3AED">The round</p>
+<div class="rd">
+<p class="hero rd-num">$400K</p>
+<div class="rd-right">
+<p class="rd-v">3,000</p>
+<p class="rd-k">companies’ HR departments</p>
+<x-shape kind="arrow-down" style="background:#0891B2; width:30px; height:56px; margin:18px 0"></x-shape>
+<p class="rd-v">200,000</p>
+<p class="rd-k">employees</p>
+</div>
+</div>
+<p class="safe">Instrument · <b style="color:#3A0190">SAFE</b></p>
+
+</section>
+
+<section hidden id="close">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<div class="cl">
+<div class="cl-left">
+<img class="cl-logo" src="assets/kru_logo.png" alt="Kru">
+<h2 class="cl-title">Let’s shape the future of work in Venezuela</h2>
+<p class="body">Diego Hernández, CEO · diego@kruhr.com · kruhr.com</p>
+</div>
+<div class="qr-card"><img src="assets/qr.png" alt="QR code to talk with Kru"><p>Scan to talk with us</p></div>
+</div>
+
+</section>
+
+</div>
+<div id="bar"></div>
+<p id="hint">← → para navegar · F pantalla completa</p>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
+  var bar = document.getElementById('bar'), hint = document.getElementById('hint');
+  var i = 0;
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
+  }
+  function show(n) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].hidden = true;
+    i = n;
+    var el = slides[i];
+    el.hidden = false;
+    el.querySelectorAll('svg').forEach(function (svg) {
+      if (svg.setCurrentTime) { try { svg.setCurrentTime(0); svg.unpauseAnimations(); } catch (e) {} }
+    });
+    bar.style.width = ((i + 1) / slides.length * 100) + '%';
+    if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
+  }
+  function next() { show(i + 1); }
+  function prev() { show(i - 1); }
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].indexOf(e.key) > -1) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].indexOf(e.key) > -1) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+    }
+    hint.style.opacity = 0;
+  });
+  document.addEventListener('click', function (e) { (e.clientX < window.innerWidth / 4 ? prev : next)(); hint.style.opacity = 0; });
+  var tx = null;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (tx === null) return; var dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) (dx < 0 ? next : prev)(); tx = null;
+  });
+  window.addEventListener('hashchange', function () { var n = parseInt(location.hash.slice(1), 10) - 1; if (!isNaN(n) && n !== i) show(n); });
+  window.addEventListener('resize', fit);
+  fit();
+  var start = parseInt((location.hash || '#1').slice(1), 10) - 1;
+  slides[0].hidden = false;
+  show(isNaN(start) ? 0 : start);
+})();
+</script>
+</body>
+</html>
