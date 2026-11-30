@@ -282,3 +282,4 @@ section.statement { background: linear-gradient(135deg, #FFFFFF 0%, #F1EBFF 100%
 
 .pt { position: absolute; padding: 6px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 8px 24px rgba(58,1,144,.10); font-family: 'Space Grotesk', Arial, sans-serif; font-size: 36px; font-weight: 700; color: #3A0190; white-space: nowrap; }
 .pt-now { background: #3A0190; color: #FFFFFF; border: 1px solid #3A0190; }
+.brand { position: absolute; left: 1640px; top: 52px; width: 152px; height: 48px; object-fit: contain; }
