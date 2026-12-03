@@ -1,5 +1,5 @@
 # Kru · Demo Day
 
-Presentación de Kru para el Demo Day de Casa 212.
+Kru’s presentation for Casa 212 Demo Day.
 
-Navega con las flechas o el clicker. `F` activa pantalla completa.
+Use the arrow keys or a clicker to navigate. Press `F` for fullscreen.
