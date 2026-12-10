@@ -268,9 +268,7 @@ section.statement { background: linear-gradient(135deg, #FFFFFF 0%, #F1EBFF 100%
 .rd-right { display: flex; flex-direction: column; gap: 10px; }
 .rd-v { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 700; color: #111827; line-height: 1; }
 .rd-k { font-size: 28px; color: #4B5563; }
-.rd-goal { margin-top: 18px; font-size: 36px; color: #3A0190; }
-.rd-breakdown { display: grid; gap: 18px; margin-top: 18px; font-size: 27px; }
-.rd-breakdown span { display: block; margin-top: 4px; color: #4B5563; font-size: 23px; }
+.rd-goal { margin-top: 18px; font-size: 36px; font-weight: 600; color: #3A0190; }
 .rd-arrow { width: 48px; height: 48px; color: #67E8F9; margin: 12px 0; }
 .safe { position: absolute; left: 128px; top: 888px; width: 300px; padding: 12px 22px; border-radius: 14px; border: 1px solid #D9D5EA; font-size: 24px; color: #4B5563; background: #FFFFFF; }
 
