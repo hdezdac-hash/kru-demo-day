@@ -229,10 +229,28 @@ section.alt { background: #F5F3FC; }
 .op-k { font-size: 24px; letter-spacing: 3px; font-weight: 600; color: #6B7280; text-transform: uppercase; }
 .op-v { font-size: 230px; letter-spacing: -8px; }
 .op-v2 { font-size: 112px; letter-spacing: -3px; }
-.split { display: grid; grid-template-columns: 33% 67%; list-style: none; margin-top: 28px; padding: 0; font-size: 28px; color: #111827; }
-.split li::before { content: ""; display: block; height: 46px; margin-bottom: 10px; }
-.split-a::before { background: #8B5CF6; }
-.split-b::before { background: #06B6D4; }
+.sam-mix {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  max-width: 780px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.sam-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 12px;
+  background: #EDE9FE;
+  color: #3A0190;
+  font-size: 23px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.sam-share span { font-size: 21px; font-weight: 600; }
+.sam-share-benefits { background: #CFFAFE; color: #155E75; }
 .map { width: 680px; height: 565px; object-fit: contain; }
 
 /* ---------- traction ---------- */
