@@ -287,18 +287,15 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 <svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
 <img class="brand" src="assets/kru_logo.png" alt="Kru">
 <p class="eyebrow">Traction in three months</p>
-<div class="tr">
-<div class="tr-left"><p class="hero tr-num">800+</p><p class="lead">employees managed</p></div>
-<div class="chart">
-<svg width="1000" height="460" viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" aria-label="Employees managed: 30 in October, 400 in November, 800+ in December"><defs><linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient><filter id="gl" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M30 440H970M30 330H970M30 220H970M30 110H970" stroke="#D9D5EA" stroke-width="1.5" stroke-dasharray="6 10"/><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50 L970 440 L30 440 Z" fill="url(#ar)" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.55;1" dur="3s" begin="0s"/></path><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50" fill="none" stroke="url(#ln)" stroke-width="16" stroke-linecap="round" opacity="0.35" filter="url(#gl)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.1;1" dur="3s" begin="0s"/></path><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50" fill="none" stroke="url(#ln)" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.1;1" dur="3s" begin="0s"/></path><circle cx="30" cy="406" r="10" fill="#7C3AED" opacity="1"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0s"/></circle><circle cx="500" cy="235" r="10" fill="#7C3AED" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="1.5s" begin="0s"/></circle><circle cx="970" cy="50" r="26" fill="#22D3EE" opacity="0.25"><animate attributeName="opacity" values="0;0;0.25" keyTimes="0;0.95;1" dur="3.2s" begin="0s"/></circle><circle cx="970" cy="50" r="12" fill="#3A0190" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.95;1" dur="3.2s" begin="0s"/></circle></svg>
-<p class="pt a-pop" style="left:0px;top:322px;--d:0.4s">30</p>
-<p class="pt a-pop" style="left:440px;top:150px;--d:1.5s">400</p>
-<p class="pt pt-now a-pop" style="left:770px;top:22px;--d:3s">800+</p>
-<p class="mlab" style="left:-30px">Oct</p>
-<p class="mlab" style="left:440px">Nov</p>
-<p class="mlab" style="left:910px">Dec</p>
-</div>
-</div>
+<h2 class="traction-title">Employees managed</h2>
+<svg class="growth-chart" viewBox="0 0 1664 475" role="img" aria-label="Employees managed: 30 in October, 400 in November and over 800 in December">
+  <path d="M120 365H1530 M120 215H1530 M120 65H1530" fill="none" stroke="#DDD6ED" stroke-width="2" stroke-dasharray="5 10"/>
+  <path class="growth-stroke" d="M120 354L825 215L1530 65" fill="none" stroke="#7C3AED" stroke-linecap="round" stroke-width="8" pathLength="1"/>
+  <g class="growth-point" style="--arrival:0s"><circle cx="120" cy="354" r="9"/><text x="120" y="322">30</text></g>
+  <g class="growth-point" style="--arrival:2.45s"><circle cx="825" cy="215" r="9"/><text x="825" y="183">400</text></g>
+  <g class="growth-point" style="--arrival:4.95s"><circle cx="1530" cy="65" r="11"/><text x="1530" y="35">800+</text></g>
+  <g class="growth-month"><text x="120" y="440">October</text><text x="825" y="440">November</text><text x="1530" y="440">December</text></g>
+</svg>
 <div class="tr-bottom">
 <div class="kpi kpi-smb"><p class="v">40</p><p class="lead">paying SMBs</p></div>
 <div class="kpi kpi-enterprise">
@@ -346,19 +343,18 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 <p class="eyebrow">The round</p>
 <div class="rd">
   <div class="rd-ask">
-    <h2 class="rd-title">Become Venezuela’s HR tech category leader</h2>
+    <h2 class="rd-title">Lead HR tech in Venezuela</h2>
     <p class="rd-num">$500K</p>
-    <p class="rd-instrument">Raising on a SAFE</p>
     <p class="rd-next">Next: Latin America</p>
   </div>
   <div class="rd-targets">
     <div>
       <p class="rd-label">Revenue target</p>
-      <p class="rd-goal">$5M <span>ARR</span></p>
+      <p class="rd-goal">$<b data-goal="5">5</b>M <span>ARR</span></p>
     </div>
     <div class="rd-scale">
-      <div><p>3,000</p><span>companies</span></div>
-      <div><p>100K</p><span>employees</span></div>
+      <div><p><b data-goal="3000">3,000</b></p><span>companies</span></div>
+      <div><p><b data-goal="100">100</b>K</p><span>employees</span></div>
     </div>
   </div>
 </div>
@@ -390,12 +386,35 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
     var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
     stage.style.transform = 'scale(' + s + ') translate(-50%, -50%)';
   }
+  const goals = document.querySelectorAll('#round [data-goal]');
+  const numberFormat = new Intl.NumberFormat('en-US');
+  let countFrame = 0;
+  function drawGoals(progress) {
+    for (const goal of goals) {
+      goal.textContent = numberFormat.format(Math.floor(Number(goal.dataset.goal) * progress));
+    }
+  }
+  function startGoalCount() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      drawGoals(1);
+      return;
+    }
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = Math.min(1, (now - start) / 1800);
+      drawGoals(elapsed * (2 - elapsed));
+      if (elapsed < 1) countFrame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
   function show(n) {
     n = Math.max(0, Math.min(slides.length - 1, n));
     slides[i].hidden = true;
     i = n;
     var el = slides[i];
     el.hidden = false;
+    cancelAnimationFrame(countFrame);
+    if (el.id === 'round') startGoalCount();
     el.querySelectorAll('svg').forEach(function (svg) {
       if (svg.setCurrentTime) { try { svg.setCurrentTime(0); svg.unpauseAnimations(); } catch (e) {} }
     });
