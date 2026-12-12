@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kru · Demo Day</title>
 <link rel="icon" href="assets/kru_symbol.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="deck.css?v=2">
+<link rel="stylesheet" href="deck.css">
 <style>
 html, body { margin: 0; height: 100%; background: #EDEAF6; overflow: hidden; }
 * { margin: 0; }
@@ -20,7 +17,7 @@ x-icon, x-shape { display: block; }
 x-icon { display: flex; align-items: center; justify-content: center; }
 x-icon svg { width: 78%; height: 78%; }
 x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%, 50% 100%, 0 55%, 25% 55%); }
-.bg, .cover-mark { z-index: -1; }
+.bg { z-index: -1; }
 #bar { position: fixed; left: 0; bottom: 0; height: 4px; background: #3A0190; transition: width .3s ease; }
 #hint { position: fixed; right: 18px; bottom: 14px; font: 500 13px Inter, Arial, sans-serif; color: #6B7280; opacity: .8; }
 </style>
@@ -28,16 +25,21 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 <body>
 <div id="stage">
 <section hidden id="cover" data-transition="fade">
-<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
-<img class="cover-mark" src="assets/kru_symbol.png" alt="">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="cover-g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="cover-o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="cover-o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#cover-g)"/><rect width="1920" height="1080" fill="url(#cover-o)"/><rect width="1920" height="1080" fill="url(#cover-o2)"/></svg>
 <div class="cover-wrap">
-<img class="cover-logo" src="assets/kru_logo.png" alt="Kru">
-<div>
-<h1 class="cover-title">Venezuela’s HR &amp; payroll infrastructure</h1>
-<div class="cover-meta"><div class="cover-dot"></div><p class="body">Diego Hernández, CEO · Casa 212 Demo Day</p></div>
+  <img class="cover-logo" src="assets/kru-wordmark.png" alt="Kru">
+  <h1 class="cover-title">Venezuela’s HR &amp; payroll<br><span>infrastructure</span></h1>
+  <div class="cover-footer">
+    <div class="cover-presenter">
+      <p>Diego Hernández</p>
+      <p>Co-founder &amp; CEO</p>
+    </div>
+    <div class="cover-event">
+      <img src="assets/casa212.png" alt="Casa 212">
+      <p>Demo Day · December 2026</p>
+    </div>
+  </div>
 </div>
-</div>
-
 </section>
 
 <section hidden id="problem" data-transition="fade">
@@ -264,7 +266,7 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 <img class="brand" src="assets/kru_logo.png" alt="Kru">
 <p class="eyebrow">Market opportunity</p>
 <div class="op">
-<div class="op-left" style="gap:56px">
+<div class="op-left">
 <div class="a-up" style="--d:0.1s">
 <p class="op-k">SAM</p>
 <p class="hero op-v">$1.5B</p>
@@ -284,9 +286,9 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 <section hidden id="traction" data-transition="fade">
 <svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
 <img class="brand" src="assets/kru_logo.png" alt="Kru">
-<p class="eyebrow">Traction</p>
+<p class="eyebrow">Traction in three months</p>
 <div class="tr">
-<div class="tr-left"><p class="hero tr-num">800+</p><p class="lead">employees managed</p><p class="body" style="margin-top:16px">From 30 in October</p></div>
+<div class="tr-left"><p class="hero tr-num">800+</p><p class="lead">employees managed</p></div>
 <div class="chart">
 <svg width="1000" height="460" viewBox="0 0 1000 460" xmlns="http://www.w3.org/2000/svg" aria-label="Employees managed: 30 in October, 400 in November, 800+ in December"><defs><linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#06B6D4"/></linearGradient><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.18"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient><filter id="gl" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="M30 440H970M30 330H970M30 220H970M30 110H970" stroke="#D9D5EA" stroke-width="1.5" stroke-dasharray="6 10"/><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50 L970 440 L30 440 Z" fill="url(#ar)" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.55;1" dur="3s" begin="0s"/></path><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50" fill="none" stroke="url(#ln)" stroke-width="16" stroke-linecap="round" opacity="0.35" filter="url(#gl)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.1;1" dur="3s" begin="0s"/></path><path d="M30 406 C200 396 360 300 500 235 S820 110 970 50" fill="none" stroke="url(#ln)" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;1;0" keyTimes="0;0.1;1" dur="3s" begin="0s"/></path><circle cx="30" cy="406" r="10" fill="#7C3AED" opacity="1"><animate attributeName="opacity" values="0;1" dur="0.4s" begin="0s"/></circle><circle cx="500" cy="235" r="10" fill="#7C3AED" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.85;1" dur="1.5s" begin="0s"/></circle><circle cx="970" cy="50" r="26" fill="#22D3EE" opacity="0.25"><animate attributeName="opacity" values="0;0;0.25" keyTimes="0;0.95;1" dur="3.2s" begin="0s"/></circle><circle cx="970" cy="50" r="12" fill="#3A0190" opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;0.95;1" dur="3.2s" begin="0s"/></circle></svg>
 <p class="pt a-pop" style="left:0px;top:322px;--d:0.4s">30</p>
@@ -298,8 +300,15 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 </div>
 </div>
 <div class="tr-bottom">
-<div class="kpi"><p class="v">40</p><p class="lead">paying SMBs</p></div>
-<div class="kpi"><p class="v">2</p><div style="display:flex;flex-direction:column;gap:10px"><p class="body">enterprise deals</p><div class="logos-t"><p class="logo-pill">Yummy</p><p class="logo-pill">Wellbore Integrity Solutions</p></div></div></div>
+<div class="kpi kpi-smb"><p class="v">40</p><p class="lead">paying SMBs</p></div>
+<div class="kpi kpi-enterprise">
+  <p class="v">2</p>
+  <p class="lead">enterprise deals</p>
+  <div class="enterprise-logos">
+    <img class="yummy-logo" src="assets/yummy.jpg" alt="Yummy">
+    <img class="wellbore-logo" src="assets/wellbore-logo.svg" alt="Wellbore Integrity Solutions">
+  </div>
+</div>
 </div>
 
 </section>
@@ -313,7 +322,7 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 <img class="mate-photo" src="assets/diego.png" alt="Diego Hernández">
 <div class="mate-name"><p>Diego Hernández</p><p class="role">CEO</p></div>
 <p class="small">3 years at MOX building people analytics for corporates.</p>
-<div class="mate-logos"><div class="lg"><img src="assets/mox_dark.png" alt="MOX" style="width:128px"></div><div class="lg"><img src="assets/makers.png" alt="" style="width:40px;height:40px"><p>Makers Fellowship</p></div></div>
+<div class="mate-logos"><div class="lg"><img src="assets/mox_dark.png" alt="MOX" style="width:128px"></div><div class="lg"><img src="assets/makers.png" alt="" style="width:40px;height:40px"><p>Makers Fellowship</p></div><div class="lg"><img class="empre-logo" src="assets/emprelatam.png" alt="Emprelatam"></div></div>
 </div>
 <div class="mate">
 <img class="mate-photo" src="assets/gabo_hd.jpg" alt="Gabriel Serrano">
@@ -331,35 +340,41 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
 
 </section>
 
-<section hidden id="round" class="statement" data-transition="fade">
+<section hidden id="round" data-transition="fade">
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="round-g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="round-o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="round-o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#round-g)"/><rect width="1920" height="1080" fill="url(#round-o)"/><rect width="1920" height="1080" fill="url(#round-o2)"/></svg>
 <img class="brand" src="assets/kru_logo.png" alt="Kru">
-<p class="eyebrow" style="color:#7C3AED">The round</p>
+<p class="eyebrow">The round</p>
 <div class="rd">
-<p class="hero rd-num">$500K</p>
-<div class="rd-right">
-<p class="rd-v">3,000</p>
-<p class="rd-k">companies</p>
-<x-shape kind="arrow-down" style="background:#0891B2; width:30px; height:56px; margin:18px 0"></x-shape>
-<p class="rd-v">100K</p>
-<p class="rd-k">employees</p>
-<p class="rd-goal">$5M ARR</p>
+  <div class="rd-ask">
+    <h2 class="rd-title">Become Venezuela’s HR tech category leader</h2>
+    <p class="rd-num">$500K</p>
+    <p class="rd-instrument">Raising on a SAFE</p>
+    <p class="rd-next">Next: Latin America</p>
+  </div>
+  <div class="rd-targets">
+    <div>
+      <p class="rd-label">Revenue target</p>
+      <p class="rd-goal">$5M <span>ARR</span></p>
+    </div>
+    <div class="rd-scale">
+      <div><p>3,000</p><span>companies</span></div>
+      <div><p>100K</p><span>employees</span></div>
+    </div>
+  </div>
 </div>
-</div>
-<p class="safe">Instrument · <b style="color:#3A0190">SAFE</b></p>
-
 </section>
 
 <section hidden id="close">
-<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><rect width="1920" height="1080" fill="url(#o)"/><rect width="1920" height="1080" fill="url(#o2)"/></svg>
+<svg class="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="close-g" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#3A0190" stroke-opacity="0.05" stroke-width="1"/></pattern><radialGradient id="close-o" cx="0.82" cy="0.12" r="0.55"><stop offset="0" stop-color="#7C3AED" stop-opacity="0.13"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/></radialGradient><radialGradient id="close-o2" cx="0.08" cy="0.95" r="0.45"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.10"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#close-g)"/><rect width="1920" height="1080" fill="url(#close-o)"/><rect width="1920" height="1080" fill="url(#close-o2)"/></svg>
 <div class="cl">
-<div class="cl-left">
-<img class="cl-logo" src="assets/kru_logo.png" alt="Kru">
-<h2 class="cl-title">Let’s shape the future of work in Venezuela</h2>
-<p class="body">Diego Hernández, CEO · diego@kruhr.com · kruhr.com</p>
+  <img class="cl-logo" src="assets/kru-wordmark.png" alt="Kru">
+  <h2 class="cl-title">Let’s shape the future<br>of work in <span class="venezuela">Venezuela</span></h2>
+  <a class="cl-contact" href="mailto:diego@kruhr.com">
+    <span class="cl-action">Let’s talk</span>
+    <span class="cl-email">diego@kruhr.com</span>
+    <span class="cl-arrow" aria-hidden="true">↗</span>
+  </a>
 </div>
-<div class="qr-card"><img src="assets/qr.png" alt="QR code to talk with Kru"><p>Scan to talk with us</p></div>
-</div>
-
 </section>
 
 </div>
@@ -390,6 +405,7 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
   function next() { show(i + 1); }
   function prev() { show(i - 1); }
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.closest('a[href]')) return;
     if (['ArrowRight', 'PageDown', ' ', 'Enter', 'ArrowDown'].indexOf(e.key) > -1) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace', 'ArrowUp'].indexOf(e.key) > -1) { e.preventDefault(); prev(); }
     else if (e.key === 'Home') show(0);
@@ -399,7 +415,11 @@ x-shape[kind="arrow-down"] { clip-path: polygon(25% 0, 75% 0, 75% 55%, 100% 55%,
     }
     hint.style.opacity = 0;
   });
-  document.addEventListener('click', function (e) { (e.clientX < window.innerWidth / 4 ? prev : next)(); hint.style.opacity = 0; });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a[href]')) return;
+    (e.clientX < window.innerWidth / 4 ? prev : next)();
+    hint.style.opacity = 0;
+  });
   var tx = null;
   document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
   document.addEventListener('touchend', function (e) {
